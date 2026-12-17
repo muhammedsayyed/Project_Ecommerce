@@ -1,0 +1,26 @@
+import { registerDecorator, ValidationArguments, ValidationOptions, ValidatorConstraint, ValidatorConstraintInterface } from "class-validator";
+
+@ValidatorConstraint({ name: "CompareConstraintName", async: false })
+export class CompareConstraint implements ValidatorConstraintInterface {
+    validate(currentValue: string, validationArguments: ValidationArguments) {
+        console.log({ currentValue, validationArguments });
+        return currentValue == (validationArguments.object as Record<string , any>)[validationArguments.constraints[0]]
+    }
+    defaultMessage(validationArguments?: ValidationArguments): string {
+        return `${validationArguments?.property} mismatch with ${validationArguments?.constraints[0]}`
+    }
+}
+
+
+export function IsMatch(property: string, validationOptions?: ValidationOptions) {
+    return function (object: Object, propertyName: string) {
+        registerDecorator({
+            name: 'IsMatchWith',
+            target: object.constructor, //ya3od 3alSingupDto
+            propertyName: propertyName, //da ali hshawr 3leh
+            constraints: [property],//da ali hmatch m3ah
+            options: validationOptions,
+            validator: CompareConstraint,
+        });
+    };
+};
