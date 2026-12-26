@@ -110,16 +110,15 @@ export class User implements IUser {
     changeStatusAt?: Date;
 }
 
-const userSchema = SchemaFactory.createForClass(User); //momgoose schema
-export type HUser = HydratedDocument<IUser> //hydrated model
+const userSchema = SchemaFactory.createForClass(User); // Create the mongoose schema.
+export type HUser = HydratedDocument<IUser>; // This is a mongoose document with methods.
 
-// export const UserModel = MongooseModule.forFeature([{name:User.name , schema:UserSchema}])//tsgel alschema gowa DI of nest
-export const UserModel = MongooseModule.forFeatureAsync([//tsgel alschema gowa DI of nest
+export const UserModel = MongooseModule.forFeatureAsync([
     {
         name: User.name,
         imports: [SecurityModule],
         inject: [SecurityService],
-        useFactory: (securityService: SecurityService) => { //kda ana baccess alsecurity service
+        useFactory: (securityService: SecurityService) => {
             const schema = userSchema
 
             userSchema.pre(["findOne", "find", "countDocuments"], function () {

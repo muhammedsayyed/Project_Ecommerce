@@ -18,8 +18,7 @@ export class SecurityService {
         const cipher = crypto.createCipheriv("aes-256-cbc", this.ENC_KEY, iv);
         let encryptData = cipher.update(plaintext, "utf-8", "hex");
         encryptData += cipher.final("hex");
-        // console.log({ cipher, encryptData });/
-        return `${iv.toString("hex")}:::${encryptData}`; //da kda m3na klmt bebo encrypted
+        return `${iv.toString("hex")}:::${encryptData}`;
     };
 
 

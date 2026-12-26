@@ -16,9 +16,9 @@ export function IsMatch(property: string, validationOptions?: ValidationOptions)
     return function (object: Object, propertyName: string) {
         registerDecorator({
             name: 'IsMatchWith',
-            target: object.constructor, //ya3od 3alSingupDto
-            propertyName: propertyName, //da ali hshawr 3leh
-            constraints: [property],//da ali hmatch m3ah
+            target: object.constructor,
+            propertyName: propertyName,
+            constraints: [property],
             options: validationOptions,
             validator: CompareConstraint,
         });

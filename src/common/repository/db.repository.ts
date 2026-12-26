@@ -8,11 +8,11 @@ export abstract class DatabaseRepository<TRawDocType> {
     constructor(protected model: Model<TRawDocType>) {
     }
 
-    //CREATE - CREATE ONE
+    // Create one or more documents.
     async create({ data }: { data: AnyKeys<TRawDocType> }): Promise<HydratedDocument<TRawDocType>>;
     async create({ data, options }: { data: AnyKeys<TRawDocType>[]; options?: CreateOptions }): Promise<HydratedDocument<TRawDocType>[]>;
     async create({ data, options }: { data: AnyKeys<TRawDocType> | AnyKeys<TRawDocType>[]; options?: CreateOptions }): Promise<HydratedDocument<TRawDocType> | HydratedDocument<TRawDocType>[]> {
-        return await this.model.create(data as any, options)//any hna leha 2ema 3shan ana msh 3arf aldata ali rag3a di array wla object
+        return await this.model.create(data as any, options)
     }
     async createOne({ data, options = {} }: { data: AnyKeys<TRawDocType>; options?: CreateOptions }): Promise<HydratedDocument<TRawDocType>> {
         const [doc] = await this.create({ data: [data], options })
@@ -20,9 +20,7 @@ export abstract class DatabaseRepository<TRawDocType> {
     }
 
 
-    //FIND ONE
-    //3shan msh kol mra a7otlo IUser aw HUser w howa yfhm 3latol 3la 7sb ali da5l (3shan kda ana 3aml aktr mn type) 
-    //TrawDocType mkanha byt7t almodel ali ana hsht8l 3leh bdl kol mra akrr alcode lkol model
+    // Find one document using a filter.
     async findOne({
         filter,
         projection,
@@ -65,7 +63,7 @@ export abstract class DatabaseRepository<TRawDocType> {
     }
 
 
-    //FIND BY ID
+    // Find one document by its id.
     async findById({
         id,
         projection,
@@ -108,7 +106,7 @@ export abstract class DatabaseRepository<TRawDocType> {
     }
 
 
-    //FIND
+    // Find documents using a filter.
     async find({
         filter = {},
         options = {}
@@ -140,7 +138,7 @@ export abstract class DatabaseRepository<TRawDocType> {
     }
     
     
-    //COUNT
+    // Count documents that match the filter.
     async countDocuments({
         filter = {},
     }: {
@@ -150,7 +148,7 @@ export abstract class DatabaseRepository<TRawDocType> {
     }
 
     
-    //PAGINATE
+    // Return one page of documents.
     async paginate({
         filter = {},
         options = {},
@@ -175,19 +173,19 @@ export abstract class DatabaseRepository<TRawDocType> {
                 ...options
             }
         })
-        return { count, limit, pages, currentPage: page, docs } //3shan m7tag a3rf type ali rag3 mn kol da fa h3ml interface
+        return { count, limit, pages, currentPage: page, docs }
     }
 
 
 
-    //INSERT MANY
+    // Insert many documents.
     async insertMany(data:{data:AnyKeys<TRawDocType>[]}){
         return await this.model.insertMany(data)
     } 
 
 
 
-    //UPDATE ONE
+    // Update one document.
     async updateOne(
     {
         filter = {},
@@ -203,7 +201,7 @@ export abstract class DatabaseRepository<TRawDocType> {
     }
 
 
-    //UPDATE MANY
+    // Update many documents.
     async updateMany(
     {
         filter = {},
@@ -219,7 +217,7 @@ export abstract class DatabaseRepository<TRawDocType> {
     }
 
 
-    //DELETE ONE
+    // Delete one document.
     async deleteOne(
         {
             filter = {},
@@ -232,7 +230,7 @@ export abstract class DatabaseRepository<TRawDocType> {
 
 
 
-    //DELETE MANY
+    // Delete many documents.
     async deleteMany(
         {
             filter = {},
@@ -244,7 +242,7 @@ export abstract class DatabaseRepository<TRawDocType> {
     }
 
 
-    //FIND ONE AND UPDATE
+    // Find one document and update it.
     async findOneAndUpdate(
         {
             filter = {},
@@ -257,14 +255,14 @@ export abstract class DatabaseRepository<TRawDocType> {
         }
     ): Promise<HydratedDocument<TRawDocType> | null> {
         if(Array.isArray(update)){
-            update.push({$set:{__v:{$add:["$__v",1]}}}) //kda ay update hy7sl alversion hyzed 1
+            update.push({$set:{__v:{$add:["$__v",1]}}})
             return await this.model.findOneAndUpdate(filter, update, {returnDocument: 'after',...options,updatePipeline:true})
         }
         return await this.model.findOneAndUpdate(filter, {...update,$inc:{__v:1}}, {returnDocument: 'after',...options})
     }
 
 
-    //FIND BY ID AND UPDATE
+    // Find a document by id and update it.
     async findByIdAndUpdate(
         {
             id,
@@ -283,7 +281,7 @@ export abstract class DatabaseRepository<TRawDocType> {
     }
 
 
-    //FIND ONE AND DELETE
+    // Find one document and delete it.
     async findOneAndDelete(
         {
             filter = {},
@@ -295,7 +293,7 @@ export abstract class DatabaseRepository<TRawDocType> {
     }
 
 
-    //FIND BY ID AND DELETE
+    // Find a document by id and delete it.
     async findByIdAndDelete(
         {
             id,
