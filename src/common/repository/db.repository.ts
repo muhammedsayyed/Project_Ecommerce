@@ -7,8 +7,6 @@ import { Injectable } from "@nestjs/common";
 export abstract class DatabaseRepository<TRawDocType> {
     constructor(protected model: Model<TRawDocType>) {
     }
-
-    // Create one or more documents.
     async create({ data }: { data: AnyKeys<TRawDocType> }): Promise<HydratedDocument<TRawDocType>>;
     async create({ data, options }: { data: AnyKeys<TRawDocType>[]; options?: CreateOptions }): Promise<HydratedDocument<TRawDocType>[]>;
     async create({ data, options }: { data: AnyKeys<TRawDocType> | AnyKeys<TRawDocType>[]; options?: CreateOptions }): Promise<HydratedDocument<TRawDocType> | HydratedDocument<TRawDocType>[]> {
@@ -18,9 +16,6 @@ export abstract class DatabaseRepository<TRawDocType> {
         const [doc] = await this.create({ data: [data], options })
         return doc as HydratedDocument<TRawDocType>
     }
-
-
-    // Find one document using a filter.
     async findOne({
         filter,
         projection,
@@ -61,9 +56,6 @@ export abstract class DatabaseRepository<TRawDocType> {
         }
         return await doc.exec()
     }
-
-
-    // Find one document by its id.
     async findById({
         id,
         projection,
@@ -104,9 +96,6 @@ export abstract class DatabaseRepository<TRawDocType> {
         }
         return await doc.exec()
     }
-
-
-    // Find documents using a filter.
     async find({
         filter = {},
         options = {}
@@ -136,9 +125,6 @@ export abstract class DatabaseRepository<TRawDocType> {
         }
         return await doc.exec();
     }
-    
-    
-    // Count documents that match the filter.
     async countDocuments({
         filter = {},
     }: {
@@ -146,9 +132,6 @@ export abstract class DatabaseRepository<TRawDocType> {
     }): Promise<number> {
         return await this.model.countDocuments(filter)
     }
-
-    
-    // Return one page of documents.
     async paginate({
         filter = {},
         options = {},
@@ -175,17 +158,9 @@ export abstract class DatabaseRepository<TRawDocType> {
         })
         return { count, limit, pages, currentPage: page, docs }
     }
-
-
-
-    // Insert many documents.
     async insertMany(data:{data:AnyKeys<TRawDocType>[]}){
         return await this.model.insertMany(data)
     } 
-
-
-
-    // Update one document.
     async updateOne(
     {
         filter = {},
@@ -199,9 +174,6 @@ export abstract class DatabaseRepository<TRawDocType> {
     ): Promise<UpdateWriteOpResult> {
         return await this.model.updateOne(filter, update, options)
     }
-
-
-    // Update many documents.
     async updateMany(
     {
         filter = {},
@@ -215,9 +187,6 @@ export abstract class DatabaseRepository<TRawDocType> {
     ): Promise<UpdateWriteOpResult> {
         return await this.model.updateMany(filter, update, options)
     }
-
-
-    // Delete one document.
     async deleteOne(
         {
             filter = {},
@@ -227,10 +196,6 @@ export abstract class DatabaseRepository<TRawDocType> {
     ): Promise<DeleteResult> {
         return await this.model.deleteOne(filter)
     }
-
-
-
-    // Delete many documents.
     async deleteMany(
         {
             filter = {},
@@ -240,9 +205,6 @@ export abstract class DatabaseRepository<TRawDocType> {
     ): Promise<DeleteResult> {
         return await this.model.deleteMany(filter)
     }
-
-
-    // Find one document and update it.
     async findOneAndUpdate(
         {
             filter = {},
@@ -260,9 +222,6 @@ export abstract class DatabaseRepository<TRawDocType> {
         }
         return await this.model.findOneAndUpdate(filter, {...update,$inc:{__v:1}}, {returnDocument: 'after',...options})
     }
-
-
-    // Find a document by id and update it.
     async findByIdAndUpdate(
         {
             id,
@@ -279,9 +238,6 @@ export abstract class DatabaseRepository<TRawDocType> {
             ...options
         })
     }
-
-
-    // Find one document and delete it.
     async findOneAndDelete(
         {
             filter = {},
@@ -291,9 +247,6 @@ export abstract class DatabaseRepository<TRawDocType> {
     ): Promise<HydratedDocument<TRawDocType> | null> {
         return await this.model.findOneAndDelete(filter)
     }
-
-
-    // Find a document by id and delete it.
     async findByIdAndDelete(
         {
             id,

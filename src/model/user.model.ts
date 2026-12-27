@@ -110,8 +110,8 @@ export class User implements IUser {
     changeStatusAt?: Date;
 }
 
-const userSchema = SchemaFactory.createForClass(User); // Create the mongoose schema.
-export type HUser = HydratedDocument<IUser>; // This is a mongoose document with methods.
+const userSchema = SchemaFactory.createForClass(User);
+export type HUser = HydratedDocument<IUser>;
 
 export const UserModel = MongooseModule.forFeatureAsync([
     {

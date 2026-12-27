@@ -5,6 +5,7 @@ import { UserModule } from './modules/user/user.module.js';
 import { AuthenticationModule } from './modules/authentication/authentication.module.js';
 import { ProductModule } from './modules/product/product.module.js';
 import { CategoryModule } from './modules/category/category.module.js';
+import { BrandModule } from './modules/brand/brand.module.js';
 import { ConfigModule } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Connection } from 'mongoose';
@@ -32,7 +33,7 @@ import { Connection } from 'mongoose';
 
 
 
-    AuthenticationModule, UserModule, ProductModule, CategoryModule],
+    AuthenticationModule, UserModule, ProductModule, CategoryModule, BrandModule],
   controllers: [AppController],
   providers: [AppService],
 })
